@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thế giới Giáng Sinh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Be+Vietnam+Pro:wght@400;500&family=Mali:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{overflow:hidden;background:#0d1b3d;color:#fff8ee;font:16px Mali,cursive;touch-action:none}
+canvas{display:block}.full{position:fixed;inset:0}.hide{display:none!important}
+button,input{font:inherit;border-radius:30px;border:2px solid #f2c14e;padding:10px 20px}button{background:#b3263a;color:#fff;cursor:pointer}
+#gate{z-index:9;display:grid;grid-template-columns:1fr 1fr}
+#pic{background:center/cover;animation:z 12s ease-in-out infinite alternate}@keyframes z{to{transform:scale(1.07)}}
+#form{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#12244d;z-index:1}
+#pw{text-align:center;letter-spacing:4px;width:240px}.ok{box-shadow:0 0 40px #ffd97a}
+.door{position:fixed;top:0;bottom:0;width:50%;background:#1f5c46 linear-gradient(90deg,#0003,#fff1);border:8px solid #f2c14e;z-index:10;transition:transform 1.4s}
+#dl{left:0;transform:translateX(-101%)}#dr{right:0;transform:translateX(101%)}.shut .door{transform:none}
+#talk{position:fixed;left:50%;top:54px;transform:translateX(-50%);width:min(560px,92%);background:#fff8ee;color:#27305a;padding:16px;border-radius:20px;z-index:3;cursor:pointer}
+.modal{z-index:5;background:#060b1ee6;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:16px}
+#big{max-width:90%;max-height:65vh;border:10px solid #fff8ee}
+#paper{background:#fbf0d5;color:#4a2d22;font:600 21px/1.5 'Dancing Script',cursive;white-space:pre-wrap;max-width:600px;max-height:75vh;overflow:auto;padding:28px;border-radius:6px}
+#env{font-size:90px;background:#e9d3a7;border:0;border-radius:8px;padding:30px 50px}
+#fade{z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity 1.5s}
+#hud{position:fixed;top:10px;right:10px;z-index:4;display:flex;gap:6px}#hud button{padding:4px 12px}#hud input{width:90px;padding:0}
+#joy{position:fixed;left:24px;bottom:24px;width:110px;height:110px;border-radius:50%;border:2px solid #fff8;background:#fff2;z-index:3}
+#end{z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:60px 16px;text-align:center;text-shadow:0 0 12px #f2c14e}#end button{pointer-events:auto;margin-top:12px}
+@media(max-width:700px){#gate{grid-template-columns:1fr;grid-template-rows:45% 55%}}
+#gate{display:flex;overflow:auto;padding:14px;background:linear-gradient(160deg,#081233,#1b2058 60%,#322a6b)}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}#sky i{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #bfe0ff;animation:fall linear infinite}@keyframes fall{to{transform:translateY(105vh)}}
+#form{position:relative;margin:auto;width:min(780px,100%);padding:28px 18px 14px;gap:8px;text-align:center;font-family:'Playfair Display',serif;color:#fff4dc;background:#7fa8ff1c;backdrop-filter:blur(14px);border:1px solid #cfe0ff88;border-radius:34px;box-shadow:0 30px 80px #0008,inset 0 0 0 6px #ffffff0d;animation:in 1.2s backwards;transition:1s}@keyframes in{from{opacity:0;transform:scale(.92)}}
+#form.gold{box-shadow:0 0 120px #ffd97a,inset 0 0 90px #ffd97a88;transform:scale(1.2);opacity:.2}
+.top{position:absolute;top:-15px;font-size:22px;color:#ffe9a8;text-shadow:0 0 16px #ffd97a;animation:tw 1.8s infinite alternate}@keyframes tw{to{opacity:.4}}
+#cols{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center}
+figure{position:relative;width:min(280px,64vw);aspect-ratio:3/4;border:6px solid #ecd3bd;border-radius:12px;box-shadow:0 16px 34px #0009;animation:fl 4s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-9px)}}
+#pic{width:100%;height:100%;animation:none}#heart{position:absolute;bottom:-20px;left:calc(50% - 20px);width:40px;height:40px;padding:0;border-radius:50%}#heart:active{transform:scale(1.4)}
+#dots{display:flex;gap:9px;justify-content:center;align-items:center;padding:12px;margin-top:14px;border:1px solid #cfe0ff66;border-radius:30px}#dots:before{content:"🔒"}#dots b{width:11px;height:11px;border-radius:50%;border:1px solid #fff}#dots b.on{background:#ffe9a8;box-shadow:0 0 8px #ffd97a}
+.shake{animation:sk .2s 3}@keyframes sk{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#kp{display:grid;grid-template-columns:repeat(3,68px);gap:10px;justify-content:center}#kp button{height:52px;padding:0;font-size:20px;background:#8fb4ff24;border:1px solid #cfe0ffaa;border-radius:16px}#kp button:hover{background:#8fb4ff55}#kp button:active{transform:scale(.92)}
+#tip{position:fixed;left:50%;transform:translateX(-50%);bottom:170px;z-index:3;background:#0008;padding:6px 14px;border-radius:20px;pointer-events:none}
+@media(max-width:620px){figure{width:150px}}
+</style><link rel="stylesheet" href="intro.css">
+<div id="gate" class="full"><div id="sky"></div><form id="form"><svg class="top" viewBox="0 0 24 24" fill="none" stroke="#f6dca0" stroke-width="1.6"><path d="M12 1Q13.500 10.500 23 12Q13.500 13.500 12 23Q10.500 13.500 1 12Q10.500 10.500 12 1Z"/></svg><small><i>❄︎</i>NOEL 2026<i>❄︎</i></small><h1>Bấm đúng đi rồi cho xem</h1><p>Mở khóa để xem bất ngờ nhé ♡</p><div id="cols"><figure><div id="pic"></div><button type="button" id="heart" aria-label="Thả tim">♥</button></figure><div><div id="dots"></div><p id="hint"></p><div id="kp"></div><p id="err" role="alert"></p></div></div><input id="pw" type="hidden"><footer>THINK</footer></form></div>
+<div id="doors"><div class="door" id="dl"></div><div class="door" id="dr"></div></div>
+<div id="fade" class="full"></div><div id="talk" class="hide"></div>
+<div id="photo" class="full modal hide"><img id="big" alt=""><p id="cap"></p><button data-close>Đóng</button></div>
+<div id="mail" class="full modal hide"><button id="env" aria-label="Mở phong bì">❤️</button><div id="paper" class="hide"></div><button id="done" class="hide">Cất thư vào tim</button></div>
+<div id="end" class="full hide"><h1>Merry Christmas ❤️</h1><p>Thank you for being part of my little Christmas world.</p><button id="again">Khám phá lại thế giới</button></div>
+<div id="hud" class="hide"><button id="mute">🔊</button><input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Âm lượng"></div>
+<div id="joy" class="hide"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="config.js"></script><script src="password.config.js"></script><script src="models.config.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script><script src="music.js"></script><script src="controls.js"></script><script src="game.js"></script><script src="upgrade.js"></script><script src="extra.js"></script><script src="characters.js"></script><script src="world.js"></script><script src="nature.js"></script><script src="heroine.js"></script><script src="anim.js"></script><script src="env.js"></script>
