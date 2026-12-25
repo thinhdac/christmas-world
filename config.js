@@ -11,7 +11,7 @@ window.CONFIG={
   talk:{
   hello:["Em yêu, welcomeeeeee!","Đi theo anh nào, hôm nay anh có một thứ muốn cho em xem."],
   mid:["Nơi này đẹp khum bây bi?"],
-  arrive:["Đến nơi ròiii Wait a minute...."],
+  arrive:["Đến nơi ròiii... Wait a minute...."],
   santa:["Anh nghĩ món quà này dành cho em nè."]},
  letter:`Giáng Sinh năm nay, hơi tiếc vì không thể ở cạnh em, cùng em đón không khí Noel và cùng đi dạo.
 
